@@ -1,0 +1,57 @@
+export const CONTACT = {
+  email: 'atharvapathak2705@gmail.com',
+  phone: '+91 7972615744',
+  githubUser: 'aspathak2705',
+  github: 'https://github.com/aspathak2705',
+  linkedin: 'https://www.linkedin.com/in/atharva-pathak',
+  resume: '/Atharva_Pathak_Resume.pdf',
+};
+
+export const PROJECTS = [
+  { t: 'AutoHR', repo: 'KoneAutoHR-Demo', tags: ['LLMs', 'RAG', 'LangGraph', 'FastAPI'], g: 'linear-gradient(135deg,#1d6b4f,#27348b)',
+    d: 'Autonomous enterprise HR induction platform. LLM-powered workflows, RAG, FastAPI and Microsoft Teams automation run onboarding end to end: AI voice narration, presentation sync, participant monitoring and report generation. Built with NVIDIA NIM, LangGraph and Playwright. Jul 2026 – Present.' },
+  { t: 'MeraVyapar AI', repo: 'MeraVyapar-AI', tags: ['LLMs', 'RAG', 'FastAPI', 'PostgreSQL'], g: 'linear-gradient(135deg,#fcbf0c,#e8553b)',
+    d: 'A financial autopilot for merchants to track and reconcile transactions across multiple evidence sources, using a 5-stage pipeline: ingestion, parsing, normalization, reconciliation and market intelligence. Oct 2026 – Present.' },
+  { t: 'BhoomiSakha', repo: 'BhommiFlow', tags: ['GraphRAG', 'LangGraph', 'FastAPI', 'AI'], g: 'linear-gradient(135deg,#6b3fa0,#e8368f)',
+    d: 'Predictive land acquisition intelligence. AI-driven causal analysis finds evidence-backed delays and bottlenecks through a 6-stage pipeline: Case, Evidence, Parcel, Timeline, Graph, Prediction, built on GraphRAG and LangGraph. Aug 2026 – Oct 2026.' },
+];
+
+export const DATA = {
+  stats: [{ n: 3, l: 'Case files' }, { n: 3, l: 'Internships' }, { n: 9, l: 'CGPA' }],
+  skills: [
+    { t: 'Languages & Tools', c: '#fcbf0c', i: ['Python', 'Git', 'Linux', 'SQL'] },
+    { t: 'AI & Machine Learning', c: '#e8368f', i: ['PyTorch', 'Transformers', 'Hugging Face', 'LLMs', 'RAG', 'Agentic AI'] },
+    { t: 'AI Frameworks', c: '#8fb6ff', i: ['LangChain', 'LangGraph', 'Multi-Agent Systems'] },
+    { t: 'Retrieval & Data', c: '#7fd9ae', i: ['ChromaDB', 'PostgreSQL', 'Semantic Search', 'Vector Retrieval', 'Hybrid Search'] },
+    { t: 'Backend & Deployment', c: '#f6d3ae', i: ['FastAPI', 'REST APIs', 'Playwright', 'Docker', 'Backend System Design'] },
+  ],
+  work: [
+    { r: 'AI Intern', o: 'KONE Elevator India Pvt. Ltd · Mumbai · Jul 2026 – Present', st: 'Current',
+      b: ['Developing AutoHR, an enterprise AI platform using LLMs, RAG, FastAPI, Playwright, Microsoft Teams automation and workflow orchestration.', 'Automates HR induction and employee onboarding.'] },
+    { r: 'Machine Learning Intern', o: 'Suvidha Foundation (Suvidha Mahila Mandal) · Mumbai · Jan 2025 – Feb 2025',
+      b: ['Structured multi-source news datasets and metadata pipelines for NLP analytics workflows.'] },
+    { r: 'Data Science Intern', o: 'Exposys Data Labs · Mumbai · Aug 2024 – Sep 2024',
+      b: ['Built a diabetes prediction model with Random Forest on healthcare datasets.', 'Applied LIME for model interpretability and feature-level explanations.'] },
+  ],
+  edu: [
+    { r: 'B.Tech, Computer Science', o: 'Bharati Vidyapeeth Deemed University · Navi Mumbai · Aug 2024 – Present', b: ['CGPA 9, First Class with Distinction.'] },
+    { r: 'High School Diploma, Computer Science', o: 'MSBTE · Jalgaon · May 2021 – Jun 2024', b: ['83.43%, First Class with Distinction.'] },
+  ],
+  certs: [
+    { r: 'LangChain for LLM Application Development', o: 'DeepLearning.AI' },
+    { r: 'Introduction to Large Language Models', o: 'Google Cloud / Udacity' },
+    { r: 'ChatGPT Prompt Engineering for Developers', o: 'DeepLearning.AI' },
+  ],
+};
+
+export const FOLDS = [
+  { cls: 'r', sheet: 'Case files', stamp: 'PR', label: 'Projects', sub: '03 case files', aria: 'Open the Projects file',
+    shot: '03', sh: 'linear-gradient(135deg,#fcbf0c,#e8553b)', title: 'Projects',
+    desc: 'Three case files: enterprise HR automation, a merchant financial autopilot and land-acquisition intelligence with GraphRAG.', href: '#work', go: 'View Projects' },
+  { cls: 'y', sheet: 'Stack', stamp: 'SK', label: 'Skills', sub: 'stack & tools', aria: 'Open the Skills file',
+    icons: ['Python', 'SQL', 'Git', 'GitHub'], title: 'Skills',
+    desc: 'LLMs, RAG and agentic AI on a Python and FastAPI backbone, with vector search and Docker for shipping.', href: '#skills', go: 'View Skills' },
+  { cls: 'y v', sheet: 'Timeline', stamp: 'XP', label: 'Experience', aria: 'Open the Experience file',
+    shot: 'XP', sh: 'linear-gradient(135deg,#27348b,#2aa5c9)', title: 'Experience',
+    desc: 'Internships in enterprise AI at KONE, NLP data pipelines and healthcare machine learning.', href: '#history', go: 'View Experience' },
+];

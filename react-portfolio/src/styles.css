@@ -8,7 +8,7 @@
   --cond:'Oswald','Arial Narrow',sans-serif; --mono:'Space Mono',ui-monospace,monospace; --body:'Inter',system-ui,sans-serif; --hand:'Caveat',cursive;
   color-scheme:light;
 }
-@media(max-width:760px){:root{--U:390;--V:870;--unit:calc(100vw/390)}}
+@media(max-width:760px){:root{--U:390;--V:884;--unit:calc(100vw/390)}}
 *{box-sizing:border-box}
 html{scroll-behavior:auto}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);overflow-x:hidden}
@@ -57,10 +57,10 @@ body.scrolled-down #avail{transform:none;opacity:1}
 .txt p{font-family:var(--cond);font-weight:400;font-size:calc(9.4*var(--unit));line-height:1.18;margin:0;color:#14100f;max-width:calc(132*var(--unit))}
 .txt small{display:block;margin-top:calc(6*var(--unit));font-family:var(--mono);font-size:calc(5.6*var(--unit));letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
 @media(max-width:760px){
-  .p1{--x:16;--y:296;--w:108;--h:108} .p2{--x:132;--y:296;--w:108;--h:108} .p3{--x:248;--y:296;--w:126;--h:108}
-  .p4{--x:16;--y:414;--w:120;--h:84} .p6{--x:16;--y:508;--w:120;--h:76} .p5{--x:146;--y:414;--w:228;--h:170}
-  .plate{--x:16;--y:246;--w:358;--h:46}   .figure{--x:112;--y:616;--w:165;--h:250} .txt{--x:20;--y:76;--w:350;--h:120}
-  .hey{font-size:calc(52*var(--unit));height:calc(58*var(--unit))} .txt h1{font-size:calc(26*var(--unit))} .txt p{font-size:calc(15*var(--unit));max-width:100%} .txt small{font-size:calc(9*var(--unit))}
+  .p1{--x:16;--y:324;--w:108;--h:108} .p2{--x:132;--y:324;--w:108;--h:108} .p3{--x:248;--y:324;--w:126;--h:108}
+  .p4{--x:16;--y:442;--w:120;--h:82} .p6{--x:16;--y:534;--w:120;--h:76} .p5{--x:146;--y:442;--w:228;--h:168}
+  .plate{--x:16;--y:268;--w:358;--h:46}   .figure{--x:112;--y:626;--w:165;--h:250} .txt{--x:20;--y:66;--w:350;--h:188}
+  .hey{font-size:calc(48*var(--unit));height:calc(52*var(--unit))} .txt h1{font-size:calc(25*var(--unit));margin:calc(4*var(--unit)) 0 calc(3*var(--unit))} .roles{font-size:calc(14*var(--unit))} .txt p{font-size:calc(13.5*var(--unit));max-width:100%} .txt small{font-size:calc(8.5*var(--unit));margin-top:calc(5*var(--unit))}
   .tiles b{font-size:calc(17*var(--unit))}
   .nav .av{display:none} .nav a{font-size:11.5px;padding:6px 6px} .nav a.resume{padding:7px 10px} .nav{padding:0 4px}
 }
@@ -117,13 +117,20 @@ body.scrolled-down #avail{transform:none;opacity:1}
 .fold[data-i="1"]{--cx:504;--cy:112;--w:106;--h:126;--r:9deg;--cw:114;--ca:.80}
 .fold[data-i="2"]{--cx:618;--cy:234;--w:106;--h:134;--r:-6deg;--cw:112;--ca:.80}
 @media(max-width:760px){
-  .dstage{--U:390;--V:880}
-  .art .desktop{display:none} .art .mobile{display:inline}
-  .fold[data-i="0"]{--cx:108;--cy:350;--w:150;--h:178;--r:-7deg;--cw:148;--ca:.80}
-  .fold[data-i="1"]{--cx:282;--cy:300;--w:150;--h:178;--r:11deg;--cw:148;--ca:.80}
-  .fold[data-i="2"]{--cx:200;--cy:520;--w:150;--h:178;--r:-5deg;--cw:148;--ca:.80}
-  .fold .label{font-size:calc(9*var(--unit))} .fold .label small{font-size:calc(7*var(--unit))} .fold .stamp{font-size:calc(14*var(--unit))}
-  .card h4{font-size:calc(13*var(--unit))} .card .shot{font-size:calc(20*var(--unit))}
+  .desk{--unit:calc(100vw/736)}
+  @keyframes card-pull-mob{
+    0%{opacity:0;z-index:1;transform:translate(-50%,-45%) rotate(0deg) scale(.86)}
+    45%{opacity:1;z-index:1;transform:translate(-30%,-70%) rotate(6deg) scale(.94)}
+    46%{z-index:5}
+    100%{opacity:1;z-index:5;transform:translate(-50%,-18%) rotate(calc(-1*var(--r) - 3deg)) scale(1)}
+  }
+  .fold.open .card{width:138px;aspect-ratio:auto;min-height:142px;padding:9px;gap:4px;border-radius:7px;transform:translate(-50%,-18%) rotate(calc(-1*var(--r) - 3deg)) scale(1);animation:card-pull-mob .58s cubic-bezier(.22,.9,.3,1) both}
+  .fold[data-i="2"].open .card{top:22%;left:24%}
+  .fold.open .card .shot{height:34px;font-size:16px}
+  .fold.open .card h4{font-size:13px}
+  .fold.open .card p{font-size:9.5px;line-height:1.28}
+  .fold.open .card .go{font-size:10px;padding:4px 9px}
+  .fold.open .card .close{font-size:16px;right:4px;top:2px}
 }
 
 /* ---------- contact ---------- */
@@ -211,7 +218,7 @@ body.scrolled-down #avail{transform:none;opacity:1}
 @media(hover:hover) and (pointer:fine){.dot{display:block}}
 @media(prefers-reduced-motion:reduce){.avail i{animation:none}.proj .skel{animation:none}}
 .dstage svg.art.mob{display:none}
-@media(max-width:760px){.dstage svg.art.dsk{display:none}.dstage svg.art.mob{display:block}.big{font-size:calc(86*var(--unit))}.talk-in{padding-inline:calc(16*var(--unit))}}
+@media(max-width:760px){.big{font-size:calc(86*var(--unit))}.talk-in{padding-inline:calc(16*var(--unit))}}
 /* ---------- React Bits integrations ---------- */
 .h-xl .em{font-style:normal;font-family:var(--script);text-transform:none;color:var(--pink)}
 .split-parent{vertical-align:top}
@@ -282,9 +289,6 @@ body.scrolled-down #avail{transform:none;opacity:1}
 /* desk cutouts */
 .dstage .dimg{z-index:1;object-fit:contain;pointer-events:none;filter:drop-shadow(calc(2*var(--unit)) calc(3*var(--unit)) 0 rgba(0,0,0,.25))}
 .d-scene{--x:36;--y:63;--w:664;--h:374}
-@media(max-width:760px){
-  .d-scene{--x:10;--y:642;--w:370;--h:208}
-}
 
 
 /* ---------- github section ---------- */

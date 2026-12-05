@@ -111,6 +111,7 @@ export default function Home() {
       const fig = el.querySelector('#figure');
       const fx = gsap.quickTo(fig, 'rotation', { duration: 0.8, ease: 'power3' });
       stagePointer = (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
         const r = stageEl.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
         fx(nx * 3);
         gsap.to(fig, { x: nx * -14, duration: 0.8, overwrite: 'auto', ease: 'power3.out' });
@@ -125,10 +126,14 @@ export default function Home() {
       gsap.to('.p2,.p5,.p6', { yPercent: 6, ease: 'none', scrollTrigger: st });
 
       // desk
-      gsap.from('.fold', { y: 90, opacity: 0, rotation: (i) => [-14, 12, -10][i], duration: 0.9, stagger: 0.14, ease: 'power3.out', scrollTrigger: { trigger: '#dstage', start: 'top 75%' } });
+      gsap.from('.fold', { y: 90, opacity: 0, rotation: (i) => [-14, 12, -10][i], duration: 0.9, stagger: 0.14, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '#dstage', start: 'top 90%', once: true } });
     }, root);
 
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener('load', onLoad);
+
     return () => {
+      window.removeEventListener('load', onLoad);
       clearInterval(intervalId);
       if (stageEl) stageEl.removeEventListener('pointermove', stagePointer);
       ctx.revert();

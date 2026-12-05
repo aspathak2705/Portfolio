@@ -15,7 +15,7 @@ export default function DeskArt() {
   return (
     <>
       <Backdrop className="art dsk" id="gp" w={736} h={470} inset={30} innerW={676} innerH={400} barY={436} />
-      <Backdrop className="art mob" id="gp2" w={390} h={880} inset={10} innerW={370} innerH={838} barY={850} />
+      <Backdrop className="art mob" id="gp2" w={390} h={760} inset={10} innerW={370} innerH={718} barY={730} />
       <img className="u dimg d-scene" src="/assets/desk-scene.png?v=4" alt="Atharva writing in a diary at his desk" />
     </>
   );

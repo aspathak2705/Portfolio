@@ -3,7 +3,7 @@ export const CONTACT = {
   phone: '+91 7972615744',
   githubUser: 'aspathak2705',
   github: 'https://github.com/aspathak2705',
-  linkedin: 'https://www.linkedin.com/in/atharva-pathak',
+  linkedin: 'https://www.linkedin.com/in/atharva-pathak-38b63b22b',
   resume: '/Atharva_Pathak_Resume.pdf',
 };
 
@@ -45,13 +45,13 @@ export const DATA = {
 };
 
 export const FOLDS = [
-  { cls: 'r', sheet: 'Case files', stamp: 'PR', label: 'Projects', sub: '03 case files', aria: 'Open the Projects file',
+  { cls: 'r', sheet: 'Case files', stamp: 'PR', tagImg: '/assets/tag-project.png', label: 'Projects', sub: '03 case files', aria: 'Open the Projects file',
     shot: '03', sh: 'linear-gradient(135deg,#fcbf0c,#e8553b)', title: 'Projects',
     desc: 'Three case files: enterprise HR automation, a merchant financial autopilot and land-acquisition intelligence with GraphRAG.', href: '#work', go: 'View Projects' },
-  { cls: 'y', sheet: 'Stack', stamp: 'SK', label: 'Skills', sub: 'stack & tools', aria: 'Open the Skills file',
+  { cls: 'y', sheet: 'Stack', stamp: 'SK', tagImg: '/assets/tag-skill.png', label: 'Skills', sub: 'stack & tools', aria: 'Open the Skills file',
     icons: ['Python', 'SQL', 'Git', 'GitHub'], title: 'Skills',
     desc: 'LLMs, RAG and agentic AI on a Python and FastAPI backbone, with vector search and Docker for shipping.', href: '#skills', go: 'View Skills' },
-  { cls: 'y v', sheet: 'Timeline', stamp: 'XP', label: 'Experience', aria: 'Open the Experience file',
+  { cls: 'y', sheet: 'Timeline', stamp: 'XP', tagImg: '/assets/tag-experience.png', label: 'Experience', aria: 'Open the Experience file',
     shot: 'XP', sh: 'linear-gradient(135deg,#27348b,#2aa5c9)', title: 'Experience',
     desc: 'Internships in enterprise AI at KONE, NLP data pipelines and healthcare machine learning.', href: '#history', go: 'View Experience' },
 ];

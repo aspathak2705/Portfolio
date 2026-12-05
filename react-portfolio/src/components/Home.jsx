@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap, ScrollTrigger, rm } from '../lib.js';
 import { FOLDS } from '../data.js';
 import DeskArt from './DeskArt.jsx';
+import ScrollVelocity from './ScrollVelocity.jsx';
 import Icon from './Icon.jsx';
 import SplitText from './SplitText.jsx';
 import RotatingText from './RotatingText.jsx';
@@ -27,7 +28,7 @@ function Fold({ f, i, open, setOpen }) {
       <div className="sheet"><em>{f.sheet}</em></div>
       <button className="cover" type="button" ref={cover} aria-expanded={isOpen} aria-label={f.aria}
         onClick={(e) => { e.stopPropagation(); setOpen(isOpen ? -1 : i); }}>
-        <span className="stamp">{f.stamp}</span>
+        {f.tagImg && <img className="fold-tag" src={f.tagImg} alt="" aria-hidden="true" />}
         <span className="label">{f.label}{f.sub && <small>{f.sub}</small>}</span>
       </button>
       <div className="card" role="group" aria-label={f.title}>
@@ -138,17 +139,15 @@ export default function Home() {
     <main id="view-home" ref={root}>
       <header className="hero graph" id="home">
         <div className="stage" id="stage">
-          <a className="u panel p1" href="#contact" aria-label="Coffee chat, contact"><img className="bg pos-chai" src="/assets/chai.webp" alt="" /></a>
-          <a className="u panel p2" href="#work" aria-label="Idea board, projects"><img className="bg pos-yjhd" src="/assets/yjhd.webp" alt="" /></a>
-          <div className="u panel plate" aria-label="Portfolio" style={{ cursor: 'default', border: 0 }}>
+          <div className="u panel p1"><img className="bg pos-chai" src="/assets/chai.webp" alt="" /></div>
+          <div className="u panel p2"><img className="bg pos-yjhd" src="/assets/yjhd.webp" alt="" /></div>
+          <div className="u panel plate" aria-label="Portfolio">
             <div className="tiles" id="tiles" aria-hidden="true">{WORD.split('').map((c, i) => <b key={i}>{c}</b>)}</div>
           </div>
-          <a className="u panel p3" href="#about" aria-label="About me"><img className="bg pos-concert" src="/assets/concert.webp" alt="" loading="eager" /></a>
-          <a className="u panel p4" href="#contact" aria-label="Coffee, contact">
-            <img className="bg" src="/assets/albums.webp" alt="" />
-          </a>
-          <a className="u panel p6" href="#about" aria-label="About"><img className="bg" src="/assets/annapurna.webp" alt="" /></a>
-          <a className="u panel p5" href="#work" aria-label="Projects"><img className="bg pos-znmd" src="/assets/znmd.webp" alt="" /></a>
+          <div className="u panel p3"><img className="bg pos-concert" src="/assets/concert.webp" alt="" loading="eager" /></div>
+          <div className="u panel p4"><img className="bg" src="/assets/albums.webp" alt="" /></div>
+          <div className="u panel p6"><img className="bg" src="/assets/annapurna.webp" alt="" /></div>
+          <div className="u panel p5"><img className="bg pos-znmd" src="/assets/znmd.webp" alt="" /></div>
           <div className="u figure" id="figure"><img src="/assets/figure.webp" alt="Atharva, illustrated, arms crossed in a navy suit" /></div>
           <div className="u txt">
             <span className="hey" id="hey" aria-label="Hey!">{'Hey!'.split('').map((c, i) => <span key={i}>{c}</span>)}</span>
@@ -165,6 +164,17 @@ export default function Home() {
       </header>
 
       <section className="desk" id="projects" aria-label="Featured case studies">
+        <div className="desk-velocity" aria-hidden="true">
+          <ScrollVelocity
+            texts={['Ideas to Execution', 'Ideas to Execution', 'Ideas to Execution', 'Ideas to Execution']}
+            velocity={70}
+            skewWithVelocity={10}
+            color="#ffffff"
+            className="desk-velocity__text"
+            separator="·"
+            numCopies={6}
+          />
+        </div>
         <div className="dstage" id="dstage">
           <DeskArt />
           {FOLDS.map((f, i) => <Fold key={f.label} f={f} i={i} open={open} setOpen={setOpen} />)}

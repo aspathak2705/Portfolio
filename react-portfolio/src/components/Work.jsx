@@ -3,20 +3,13 @@ import { PROJECTS, CONTACT } from '../data.js';
 import { useGithub, LANG_COLORS } from '../github.js';
 import Heading from './Heading.jsx';
 import FlowingMenu from './FlowingMenu.jsx';
-import TiltedCard, { TiltedCardLayer } from './TiltedCard.jsx';
+import TiltedCard from './TiltedCard.jsx';
+import FolkCover, { folkCoverPreview } from './FolkCover.jsx';
 import GithubPanel from './GithubSection.jsx';
 import Icon from './Icon.jsx';
 
 const ROW = 64;
 const GAP = 10;
-
-const preview = (name, [a, b]) => {
-  const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 150"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>` +
-    `<rect width="330" height="150" fill="url(#g)"/><text x="165" y="86" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="30" fill="#fff">${name.slice(0, 22).toUpperCase().replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text></svg>`;
-  return 'data:image/svg+xml,' + encodeURIComponent(svg).replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/'/g, '%27');
-};
-const colors = (g) => g.match(/#[0-9a-f]{6}/gi) || ['#fcbf0c', '#e8553b'];
 
 export default function Work() {
   const gh = useGithub(CONTACT.githubUser);
@@ -48,7 +41,7 @@ export default function Work() {
   const langs = useMemo(() => ['All', ...new Set(all.map((x) => x.lang).filter(Boolean))], [all]);
   const shown = all.filter((x) => (lang === 'All' || x.lang === lang) && (forks || !x.fork));
   const items = useMemo(
-    () => shown.map((x) => ({ text: x.name, meta: x.lang || (x.fork ? 'fork' : ''), image: preview(x.name, colors(x.g)) })),
+    () => shown.map((x) => ({ text: x.name, meta: x.lang || (x.fork ? 'fork' : ''), image: folkCoverPreview(x.name) })),
     [shown]
   );
   const sel = all.find((x) => x.key === selected) || all[0];
@@ -84,12 +77,10 @@ export default function Work() {
             <aside className="wk-right">
               {sel && (
                 <article className="wk-detail" key={sel.key}>
-                  <TiltedCard containerHeight="190px" containerWidth="100%" imageWidth="100%" imageHeight="170px" radius={8}
+                  <TiltedCard containerHeight="260px" containerWidth="100%" imageWidth="100%" imageHeight="240px" radius={8}
                     rotateAmplitude={11} scaleOnHover={1.04} glare={0.5} shadow={0.5} captionText="Click to flip" altText={sel.name}
                     backContent={<div className="tc-back"><b>{sel.name}</b><span>{sel.tags.join(' · ')}</span></div>}>
-                    <div className="proj-cover" style={{ background: sel.g }}>
-                      <TiltedCardLayer depth={26}><span className="proj-cover__title">{sel.name}</span></TiltedCardLayer>
-                    </div>
+                    <FolkCover title={sel.name} />
                   </TiltedCard>
                   <div className="wk-info">
                     <div className="tags">{sel.tags.map((t) => <span key={t} className="tagp">{t}</span>)}</div>

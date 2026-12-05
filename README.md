@@ -95,5 +95,5 @@ npm run preview
 **Atharva Pathak**
 
 - GitHub: [@aspathak2705](https://github.com/aspathak2705)
-- LinkedIn: [atharva-pathak](https://www.linkedin.com/in/atharva-pathak)
+- LinkedIn: [atharva-pathak-38b63b22b](https://www.linkedin.com/in/atharva-pathak-38b63b22b)
 - Email: atharvapathak2705@gmail.com

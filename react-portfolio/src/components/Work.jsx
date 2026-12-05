@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { PROJECTS, CONTACT } from '../data.js';
 import { useGithub, LANG_COLORS } from '../github.js';
+import { rm } from '../lib.js';
 import Heading from './Heading.jsx';
 import FlowingMenu from './FlowingMenu.jsx';
 import TiltedCard from './TiltedCard.jsx';
@@ -16,6 +17,7 @@ export default function Work() {
   const [selected, setSelected] = useState(PROJECTS[0].t);
   const [lang, setLang] = useState('All');
   const [forks, setForks] = useState(true);
+  const detailRef = useRef(null);
 
   // one list: featured projects first, then every other repo (no duplicates)
   const all = useMemo(() => {
@@ -68,13 +70,21 @@ export default function Work() {
                     textColor="#ece6dc" bgColor="transparent" marqueeBgColor="#fcbf0c" marqueeTextColor="#1d1114"
                     showIndex dividers={false} imageShape="rounded" intro={false}
                     activeIndex={shown.findIndex((x) => x.key === sel?.key)}
-                    ariaLabel="Projects" onItemClick={(_, i) => setSelected(shown[i].key)}
+                    ariaLabel="Projects"
+                    onItemClick={(_, i) => {
+                      setSelected(shown[i].key);
+                      if (window.matchMedia('(max-width: 900px)').matches) {
+                        requestAnimationFrame(() => {
+                          detailRef.current?.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
+                        });
+                      }
+                    }}
                   />
                 </div>
               ) : <p className="gh__msg">{gh.loading ? 'Loading projects…' : 'No projects match.'}</p>}
             </div>
 
-            <aside className="wk-right">
+            <aside className="wk-right" ref={detailRef}>
               {sel && (
                 <article className="wk-detail" key={sel.key}>
                   <TiltedCard containerHeight="260px" containerWidth="100%" imageWidth="100%" imageHeight="240px" radius={8}

@@ -357,7 +357,7 @@ body.scrolled-down #avail{transform:none;opacity:1}
 .wk .gh__stats b{font-size:clamp(26px,3vw,36px)}
 .wk .gh__stats span{font-size:9px}
 .wk .cg3d__stage{height:clamp(210px,28vh,250px)}
-@media(max-width:900px){.wk-grid{grid-template-columns:1fr}.wk-right{position:static}.wk .gh__stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.wk-grid{grid-template-columns:1fr}.wk-right{position:static;scroll-margin-top:76px}.wk .gh__stats{grid-template-columns:repeat(2,1fr)}}
 
 .wk-info .tags{display:flex;flex-wrap:wrap;gap:8px}
 .wk-info h3{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,36px);text-transform:uppercase;line-height:1.05}

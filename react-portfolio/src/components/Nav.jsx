@@ -8,7 +8,7 @@ const Scr = ({ children }) => (
   <ScrambledText intro={false} clickBurst={false} radius={34} duration={0.6} speed={0.7} scrambleChars=".:">{children}</ScrambledText>
 );
 
-const LINKS = [['home', 'Home'], ['about', 'About'], ['work', 'Projects'], ['experience', 'Experience']];
+const LINKS = [['home', 'Home'], ['about', 'About'], ['work', 'Projects'], ['experience', 'Experience'], ['contact', 'Contact']];
 
 export default function Nav({ view }) {
   useEffect(() => {

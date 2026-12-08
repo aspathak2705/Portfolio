@@ -71,7 +71,7 @@ export default function Contact() {
           <div><h5>Email</h5><a className="em" id="mail" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></div>
           <div><h5>Call today</h5><a className="em" id="phone" href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}>{CONTACT.phone}</a></div>
           <div><h5>Pages</h5><a href="#work">Projects</a><a href="#home">Home</a><a href="#experience">Experience</a></div>
-          <div><h5>More</h5><a href="#about">About</a><a href={`mailto:${CONTACT.email}`}>Book a call</a></div>
+          <div><h5>More</h5><a href="#about">About</a><a href="#contact">Book a call</a></div>
           <div><h5>Elsewhere</h5><a href={CONTACT.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={CONTACT.github} target="_blank" rel="noreferrer">GitHub</a><a href={CONTACT.resume} target="_blank" rel="noreferrer">Resume (PDF)</a></div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap, rm } from '../lib.js';
 import { DATA } from '../data.js';
 import Icon from './Icon.jsx';
@@ -7,6 +7,22 @@ import CountUp from './CountUp.jsx';
 import GlareHover from './GlareHover.jsx';
 import Magnet from './Magnet.jsx';
 import ScrollStack, { ScrollStackItem } from './ScrollStack.jsx';
+import LogoLoop from './LogoLoop.jsx';
+import Folder from './Folder.jsx';
+import Stack from './Stack.jsx';
+
+const SKILL_LOGOS = DATA.skills.flatMap((k) =>
+  k.i.map((name) => ({
+    title: name,
+    hoverColor: '#27348b',
+    node: (
+      <span className="sk-loop__chip" style={{ '--bg': k.c }}>
+        <Icon name={name} />
+        <span>{name}</span>
+      </span>
+    ),
+  }))
+);
 
 function XCard({ x, i = 0, stack = false }) {
   if (x.add) {
@@ -31,14 +47,22 @@ function XCard({ x, i = 0, stack = false }) {
 
 export default function Experience() {
   const root = useRef(null);
+  const [activeCat, setActiveCat] = useState(null);
+  const [stackIdx, setStackIdx] = useState(0);
+
+  useEffect(() => {
+    if (!activeCat) return;
+    const onKey = (e) => { if (e.key === 'Escape') setActiveCat(null); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [activeCat]);
 
   useEffect(() => {
     if (rm) return;
     const ctx = gsap.context(() => {}, root);
     const play = () => {
       gsap.fromTo('.stat', { y: 30, rotation: (i) => (i % 2 ? 4 : -4), opacity: 0 }, { y: 0, rotation: (i) => (i % 2 ? 1 : -1), opacity: 1, duration: 0.7, stagger: 0.1, ease: 'back.out(1.6)' });
-      gsap.fromTo('.skcat', { y: 60, opacity: 0, rotation: (i) => (i % 2 ? 6 : -6) }, { y: 0, opacity: 1, rotation: (i) => (i % 2 ? 0.8 : -0.8), duration: 0.8, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '#skills', start: 'top 85%' } });
-      gsap.fromTo('.chip', { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, stagger: 0.025, ease: 'back.out(2)', scrollTrigger: { trigger: '#skills', start: 'top 80%' } });
+      gsap.fromTo('.skfold', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '#skills', start: 'top 85%' } });
       gsap.fromTo('.duo .xcard', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, scrollTrigger: { trigger: '.duo', start: 'top 85%' } });
     };
     const t = setTimeout(() => ctx.add(play), 80);
@@ -57,14 +81,98 @@ export default function Experience() {
           </div>
 
           <h3 className="sec" id="sec-skills">Skills</h3>
-          <div className="skgrid" id="skills">
+          <div className="sk-loop">
+            <LogoLoop
+              logos={SKILL_LOGOS}
+              speed={85}
+              direction="left"
+              logoHeight={26}
+              gap={16}
+              hoverSpeed={0}
+              scaleOnHover
+              fadeOut
+              draggable
+              ariaLabel="Technical skills"
+            />
+          </div>
+
+          <div className="skfolders" id="skills">
             {DATA.skills.map((k) => (
-              <GlareHover key={k.t} className="skcat" background="var(--bg)" borderRadius="0" variant="sheen" glareOpacity={0.45} glareSize={34} transitionDuration={800} style={{ '--bg': k.c }}>
-                <h4>{k.t}</h4>
-                <div className="chips">{k.i.map((c) => <span key={c} className="chip"><Icon name={c} />{c}</span>)}</div>
-              </GlareHover>
+              <div
+                key={k.t}
+                className="skfold"
+                onClick={() => { setActiveCat(k); setStackIdx(0); }}
+              >
+                <Folder
+                  color={k.c}
+                  paperColor="#fbfbfe"
+                  theme="light"
+                  variant="solid"
+                  mode="flap"
+                  layout="spread"
+                  size={0.92}
+                  label={k.t.split(' ')[0]}
+                  tabPosition="right"
+                  open={false}
+                  peek
+                  draggable={false}
+                  zoomOnClick={false}
+                >
+                  {k.i.slice(0, 4).map((c) => (
+                    <div key={c} className="skdoc" style={{ '--bg': k.c }}>
+                      <span className="skdoc__icon"><Icon name={c} /></span>
+                      <b className="skdoc__name">{c}</b>
+                      <small className="skdoc__cat">{k.t}</small>
+                    </div>
+                  ))}
+                </Folder>
+                <div className="skfold__meta">
+                  <h4>{k.t}</h4>
+                  <span>{k.i.length} skills · click to open stack</span>
+                </div>
+              </div>
             ))}
           </div>
+
+          {activeCat && (
+            <div className="skmodal" role="dialog" aria-modal="true" aria-label={activeCat.t} onClick={() => setActiveCat(null)}>
+              <div className="skmodal__box" onClick={(e) => e.stopPropagation()}>
+                <div className="skmodal__head">
+                  <div>
+                    <span className="skmodal__eyebrow">{activeCat.t}</span>
+                    <small>{stackIdx + 1} / {activeCat.i.length} · drag, flick or click card</small>
+                  </div>
+                  <button type="button" className="skmodal__close" aria-label="Close skill stack" onClick={() => setActiveCat(null)}>×</button>
+                </div>
+                <div className="skmodal__stage">
+                  <Stack
+                    key={activeCat.t}
+                    layout="fan"
+                    visible={4}
+                    spread={0.65}
+                    depth={0.45}
+                    radius={16}
+                    frame={4}
+                    frameColor="#1d1114"
+                    sendToBackOnClick
+                    onChange={setStackIdx}
+                    cards={activeCat.i.map((c, idx) => (
+                      <div key={c} className="skstack-card" style={{ '--bg': activeCat.c }}>
+                        <div className="skstack-card__top">
+                          <span>0{idx + 1}</span>
+                          <small>{activeCat.t}</small>
+                        </div>
+                        <div className="skstack-card__icon">
+                          <Icon name={c} />
+                        </div>
+                        <h4 className="skstack-card__name">{c}</h4>
+                      </div>
+                    ))}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
 
           <h3 className="sec" id="sec-history">Experience</h3>
           <div id="timeline">

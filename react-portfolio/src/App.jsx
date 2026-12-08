@@ -7,14 +7,15 @@ import About from './components/About.jsx';
 import Work from './components/Work.jsx';
 import Experience from './components/Experience.jsx';
 import Contact from './components/Contact.jsx';
+import ContactPage from './components/ContactPage.jsx';
 import ClickSpark from './components/ClickSpark.jsx';
 
-const VIEWS = ['home', 'about', 'work', 'experience'];
+const VIEWS = ['home', 'about', 'work', 'experience', 'contact'];
 const ALIAS = { skills: 'experience', history: 'experience' };
 
 function parseHash() {
   const h = (window.location.hash || '#home').slice(1);
-  let v = h === 'contact' ? 'home' : ALIAS[h] || h;
+  let v = ALIAS[h] || h;
   if (!VIEWS.includes(v)) v = 'home';
   return { h, v };
 }
@@ -33,9 +34,7 @@ export default function App() {
     document.body.dataset.view = v;
     const behavior = rm ? 'auto' : 'smooth';
     let t;
-    if (h === 'contact') {
-      t = setTimeout(() => document.getElementById('contact').scrollIntoView({ behavior }), first.current ? 600 : 60);
-    } else if (h === 'skills' || h === 'history') {
+    if (h === 'skills' || h === 'history') {
       window.scrollTo(0, 0);
       t = setTimeout(() => document.getElementById('sec-' + h)?.scrollIntoView({ behavior }), 500);
     } else {
@@ -54,7 +53,8 @@ export default function App() {
       {v === 'about' && <About />}
       {v === 'work' && <Work />}
       {v === 'experience' && <Experience />}
-      <Contact />
+      {v === 'contact' && <ContactPage />}
+      {v !== 'contact' && <Contact />}
     </ClickSpark>
   );
 }

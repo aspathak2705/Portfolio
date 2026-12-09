@@ -10,6 +10,7 @@ import ScrollStack, { ScrollStackItem } from './ScrollStack.jsx';
 import LogoLoop from './LogoLoop.jsx';
 import Folder from './Folder.jsx';
 import Stack from './Stack.jsx';
+import VintageLaptop from './VintageLaptop.jsx';
 
 const SKILL_LOGOS = DATA.skills.flatMap((k) =>
   k.i.map((name) => ({
@@ -186,6 +187,9 @@ export default function Experience() {
             <div><h3 className="sec">Education</h3><div id="edu">{DATA.edu.map((x, i) => <XCard key={i} x={x} />)}</div></div>
             <div><h3 className="sec">Certifications &amp; wins</h3><div id="certs">{DATA.certs.map((x, i) => <XCard key={i} x={x} />)}</div></div>
           </div>
+
+          <h3 className="sec">LinkedIn</h3>
+          <VintageLaptop />
 
           <div className="xcta"><span>Like what you see?</span><Magnet padding={90} magnetStrength={3}><a href="#contact" className="go2">Let's talk</a></Magnet></div>
         </div>

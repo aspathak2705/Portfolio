@@ -44,6 +44,25 @@ export const DATA = {
   ],
 };
 
+export const RADIO_STATIONS = [
+  { id: 'coding', label: 'My Playlist', freq: '92.4', spotifyId: '4K2QfzsfAa1YXlZhIyVsms', query: 'utm_source=generator&si=74f735357c9046d5' },
+  { id: 'lofi', label: 'Lo-Fi Beats', freq: '98.8', spotifyId: '37i9dQZF1DWWQRwui0ExPn', query: 'utm_source=generator' },
+  { id: 'indie', label: 'Hindi Indie', freq: '104.6', spotifyId: '37i9dQZF1DX5q67ZpWyRrZ', query: 'utm_source=generator' },
+];
+
+export const LINKEDIN_DATA = {
+  name: 'Atharva Pathak',
+  headline: 'AI Intern @ KONE Elevator India · LLMs, RAG, LangGraph & FastAPI',
+  location: 'Mumbai, Maharashtra, India',
+  school: 'Bharati Vidyapeeth Deemed University · B.Tech CS (CGPA 9.0)',
+  badge: 'Open to AI / ML & Backend Roles',
+  highlights: [
+    { tag: 'Enterprise AI', title: 'Building AutoHR — autonomous HR induction with RAG, LangGraph & NVIDIA NIM' },
+    { tag: 'Fintech AI', title: 'MeraVyapar AI — 5-stage merchant transaction reconciliation autopilot' },
+    { tag: 'GraphRAG', title: 'BhoomiSakha — predictive land acquisition intelligence on LangGraph' },
+  ],
+};
+
 export const FOLDS = [
   { cls: 'r', sheet: 'Case files', stamp: 'PR', tagImg: '/assets/tag-project.png', label: 'Projects', sub: '03 case files', aria: 'Open the Projects file',
     shot: '03', sh: 'linear-gradient(135deg,#fcbf0c,#e8553b)', title: 'Projects',

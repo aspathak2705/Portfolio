@@ -44,6 +44,13 @@ export const DATA = {
   ],
 };
 
+export const SOUNDTRACK = [
+  { id: 't1', title: 'Kabira', artist: 'Yeh Jawaani Hai Deewani', spotifyId: '30NvhkdlOMQzFz92Q20Qf6', src: '/assets/audio/track1.mp3', cover: '/assets/covers/yjhd.jpg', color: '#fcbf0c', notes: [261.63, 329.63, 392.0, 493.88] },
+  { id: 't2', title: 'Laal Ishq', artist: 'Goliyon Ki Raasleela Ram-Leela', spotifyId: '4HQ5wIx5RogdwLE6kiJ3d9', src: '/assets/audio/track2.mp3', cover: '/assets/covers/bajirao.jpg', color: '#e8368f', notes: [293.66, 349.23, 440.0, 523.25] },
+  { id: 't3', title: 'Kalank Title Track', artist: 'Kalank · Arijit Singh', spotifyId: '3vGCHx20k2g4zE7AbG5q88', src: '/assets/audio/track3.mp3', cover: '/assets/covers/kalank.jpg', color: '#27348b', notes: [220.0, 261.63, 329.63, 392.0] },
+  { id: 't4', title: 'Safarnama', artist: 'Tamasha · Lucky Ali', spotifyId: '6w458kA8WOAIZr1ublxnK9', src: '/assets/audio/track4.mp3', cover: '/assets/covers/raanjhanaa.jpg', color: '#1d6b4f', notes: [246.94, 293.66, 369.99, 440.0] },
+];
+
 export const RADIO_STATIONS = [
   { id: 'coding', label: 'My Playlist', freq: '92.4', spotifyId: '4K2QfzsfAa1YXlZhIyVsms', query: 'utm_source=generator&si=74f735357c9046d5' },
   { id: 'lofi', label: 'Lo-Fi Beats', freq: '98.8', spotifyId: '37i9dQZF1DWWQRwui0ExPn', query: 'utm_source=generator' },

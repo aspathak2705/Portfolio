@@ -1,6 +1,6 @@
 import Heading from './Heading.jsx';
 import ProfileCard from './ProfileCard.jsx';
-import VintageRadio from './VintageRadio.jsx';
+import TurntablePlayer from './TurntablePlayer.jsx';
 
 export default function About() {
   return (
@@ -14,7 +14,6 @@ export default function About() {
               <Heading parts={[{ t: "Hey, I'm" }, { t: 'Atharva', em: true }]} />
               <p>I'm a final-year B.Tech Computer Science student and aspiring AI Systems Engineer, specializing in LLM engineering, retrieval-augmented generation (RAG) and agentic AI. I build with Python, LangChain, LangGraph, FastAPI and vector retrieval.</p>
               <p>My focus is multi-agent orchestration, enterprise AI automation and scalable AI-powered solutions. Right now I'm an AI Intern at KONE Elevator India, building AutoHR, an autonomous HR induction platform.</p>
-              <VintageRadio />
             </div>
             <div className="abt-side">
               <div className="about-profile">
@@ -41,6 +40,7 @@ export default function About() {
               </ul>
             </div>
           </div>
+          <TurntablePlayer />
         </div>
       </div>
     </main>

@@ -59,15 +59,10 @@ body.scrolled-down #avail{transform:none;opacity:1}
 
 .seq__note{position:absolute;left:48%;top:clamp(108px,17vh,158px);z-index:8;font-family:var(--hand);font-size:clamp(16px,2vw,22px);opacity:0;transform:rotate(-4deg);pointer-events:none}
 
-/* All words stacked cleanly on RIGHT side of mascot (zero FOUC before GSAP mounts) */
-.gulaal{position:absolute;left:48%;right:clamp(16px,4vw,64px);top:44%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(2px,.8vh,10px);user-select:none;pointer-events:none}
-.gulaal__row{display:flex;align-items:center;justify-content:flex-start;white-space:nowrap;line-height:.84}
-
-/* GULAAL-inspired 3D Tuscan Serif Typography */
-.gulaal__ch{position:relative;display:inline-block;font-family:'Smokum',Georgia,serif;font-weight:400;font-size:clamp(46px,8.2vw,136px);letter-spacing:.02em;text-transform:uppercase;color:#f3ead8;-webkit-text-stroke:clamp(1.4px,.18vw,2.6px) var(--blue);text-shadow:1px 1px 0 var(--blue),2px 2px 0 var(--blue),3px 3px 0 var(--blue),4px 4px 0 var(--blue),5px 5px 0 var(--blue),6px 6px 0 var(--blue),7px 7px 0 var(--ink);opacity:0;will-change:transform,opacity,filter}
-.gulaal__ch.is-space{width:clamp(10px,1.8vw,26px)}
-.seq__content.is-blue .gulaal__ch{color:#fbfbfe;-webkit-text-stroke:clamp(1.4px,.18vw,2.6px) #101748;text-shadow:1px 1px 0 #101748,2px 2px 0 #101748,3px 3px 0 #101748,4px 4px 0 #101748,5px 5px 0 #101748,6px 6px 0 #101748,7px 7px 0 #0a0e2e}
-.seq__tagline{margin:clamp(8px,1.5vh,16px) 0 0;max-width:46ch;font-family:var(--mono);font-size:clamp(11.5px,1.15vw,15px);font-weight:500;line-height:1.45;letter-spacing:.02em;opacity:0}
+/* Custom generated Desi Pop Tuscan Typography PNGs on RIGHT side of mascot */
+.gulaal{position:absolute;left:47%;right:clamp(16px,4vw,64px);top:44%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(8px,1.4vh,16px);user-select:none;pointer-events:none}
+.gulaal__img{display:block;width:min(100%,560px);max-height:clamp(170px,34vh,310px);height:auto;object-fit:contain;object-position:left center;filter:drop-shadow(0 8px 18px rgba(16,23,72,.18));opacity:0;will-change:transform,opacity,filter}
+.seq__tagline{margin:0;max-width:46ch;font-family:var(--mono);font-size:clamp(11.5px,1.15vw,15px);font-weight:500;line-height:1.45;letter-spacing:.02em;opacity:0}
 
 /* Larger 3D PaperCrumple Mascot Stage on LEFT side */
 .seq__mascot-stage{position:absolute;left:26%;top:44%;transform:translate(-50%,-50%);z-index:26;width:clamp(260px,33vw,460px);height:480px;display:grid;place-items:center;opacity:0;pointer-events:none}
@@ -83,11 +78,10 @@ body.scrolled-down #avail{transform:none;opacity:1}
 @media(max-width:760px){
   .seq__head{top:calc(58px + env(safe-area-inset-top,0px))}
   .seq__note{left:16px;top:96px;font-size:15px}
-  .seq__mascot-stage{left:50%;top:30%;width:clamp(160px,44vw,210px);height:210px}
-  .gulaal{left:4%;right:4%;top:53%;transform:none;align-items:center;text-align:center}
-  .gulaal__row{justify-content:center}
-  .gulaal__ch{font-size:clamp(34px,9.6vw,58px)}
-  .seq__tagline{font-size:11px;margin-top:6px;max-width:34ch}
+  .seq__mascot-stage{left:50%;top:29%;width:clamp(175px,46vw,230px);height:clamp(175px,27vh,230px)}
+  .gulaal{left:6%;right:6%;top:46%;transform:none;align-items:center;text-align:center;gap:8px}
+  .gulaal__img{width:min(86vw,320px);max-height:clamp(96px,17vh,150px);object-position:center center}
+  .seq__tagline{font-size:11px;margin-top:2px;max-width:34ch}
   .seq__torn-img{height:clamp(68px,13vh,115px)}
   .seq__tagbar{font-size:12px;gap:4px 8px}
   .seq__tagbar span{gap:8px}

@@ -6,7 +6,7 @@ const BEATS = [
   {
     id: 'portfolio',
     word: 'PORTFOLIO',
-    lines: ['PORTFOLIO'],
+    titleImg: '/assets/titles/portfolio.png',
     theme: 'light',
     note: 'crafted by hand',
     mascot: '/assets/mascots/intro.png',
@@ -15,7 +15,7 @@ const BEATS = [
   {
     id: 'programmer',
     word: 'AI ENGINEER',
-    lines: ['AI', 'ENGINEER'],
+    titleImg: '/assets/titles/ai-engineer.png',
     tagline: 'Production RAG, multi-agent pipelines & low-latency APIs',
     theme: 'blue',
     note: 'only cool stuff',
@@ -25,7 +25,7 @@ const BEATS = [
   {
     id: 'architect',
     word: 'ARCHITECT',
-    lines: ['ARCHITECT'],
+    titleImg: '/assets/titles/architect.png',
     tagline: 'Designing resilient cloud-native & event-driven systems',
     theme: 'light',
     note: 'thinking in systems',
@@ -35,7 +35,7 @@ const BEATS = [
   {
     id: 'solver',
     word: 'PROBLEM SOLVER',
-    lines: ['PROBLEM', 'SOLVER'],
+    titleImg: '/assets/titles/problem-solver.png',
     tagline: 'Breaking complex bottlenecks into clean, testable code',
     theme: 'blue',
     note: 'every bug fixed',
@@ -45,7 +45,7 @@ const BEATS = [
   {
     id: 'learner',
     word: 'FAST LEARNER',
-    lines: ['FAST', 'LEARNER'],
+    titleImg: '/assets/titles/fast-learner.png',
     tagline: 'From research papers to shipped prototypes in days',
     theme: 'light',
     note: 'always mid-chapter',
@@ -55,7 +55,7 @@ const BEATS = [
   {
     id: 'chai',
     word: 'CHAI LOVER',
-    lines: ['CHAI', 'LOVER'],
+    titleImg: '/assets/titles/chai-lover.png',
     tagline: 'Strong ginger chai powering late-night deep work',
     theme: 'blue',
     note: 'fueled by strong chai',
@@ -65,7 +65,7 @@ const BEATS = [
   {
     id: 'jack',
     word: 'JACK OF ALL TRADES',
-    lines: ['JACK OF', 'ALL TRADES'],
+    titleImg: '/assets/titles/jack-of-all-trades.png',
     tagline: 'Full-stack craft spanning AI, UI engineering & product',
     theme: 'light',
     note: 'every hat, one craft',
@@ -75,7 +75,7 @@ const BEATS = [
   {
     id: 'builder',
     word: 'BUILDER',
-    lines: ['BUILDER'],
+    titleImg: '/assets/titles/builder.png',
     tagline: 'Turning bold ideas into fast, tactile web experiences',
     theme: 'blue',
     note: 'shipping & iterating',
@@ -96,18 +96,10 @@ const TornEdge = ({ theme }) => (
   />
 );
 
-function RightWord({ lines, word, tagline }) {
+function RightTitle({ titleImg, word, tagline }) {
   return (
     <div className="gulaal" aria-label={word}>
-      {lines.map((line, rIdx) => (
-        <div key={rIdx} className="gulaal__row">
-          {line.split('').map((ch, idx) => (
-            <span key={idx} className={`gulaal__ch${ch === ' ' ? ' is-space' : ''}`}>
-              {ch === ' ' ? '\u00A0' : ch}
-            </span>
-          ))}
-        </div>
-      ))}
+      <img className="gulaal__img" src={titleImg} alt={word} draggable={false} />
       {tagline && <p className="seq__tagline">{tagline}</p>}
     </div>
   );
@@ -153,10 +145,10 @@ export default function Home() {
       gsap.set(tagBars, { opacity: 0, y: 12 });
 
       contents.forEach((c) => {
-        const chars = c.querySelectorAll('.gulaal__ch');
+        const titleImg = c.querySelector('.gulaal__img');
         const note = c.querySelector('.seq__note');
         const tagline = c.querySelector('.seq__tagline');
-        gsap.set(chars, { opacity: 0, scale: 0.76, filter: 'blur(6px)' });
+        gsap.set(titleImg, { opacity: 0, scale: 0.8, y: 18, filter: 'blur(6px)' });
         gsap.set(note, { opacity: 0, y: 8 });
         if (tagline) gsap.set(tagline, { opacity: 0, y: 10 });
       });
@@ -173,9 +165,9 @@ export default function Home() {
         },
       });
 
-      // --- BEAT 0: Dot sweeps left -> right, reveals PORTFOLIO on right + unfolds PaperCrumple mascot on left ---
+      // --- BEAT 0: Dot sweeps left -> right, reveals PORTFOLIO graphic on right + unfolds PaperCrumple mascot ---
       const c0 = contents[0];
-      const c0Chars = c0.querySelectorAll('.gulaal__ch');
+      const c0Img = c0.querySelector('.gulaal__img');
       const c0Note = c0.querySelector('.seq__note');
 
       tl.to(scrollCue, { opacity: 0, y: -10, duration: 0.2 }, 0)
@@ -183,9 +175,9 @@ export default function Home() {
         .to(dot, { x: '36vw', scale: 0.9, duration: 0.62, ease: 'none' }, 0.24)
         .to(dot, { opacity: 0, scale: 0, duration: 0.16 }, 0.86)
         .to(
-          c0Chars,
-          { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.44, stagger: 0.045, ease: 'power2.out' },
-          0.28
+          c0Img,
+          { opacity: 1, scale: 1, y: 0, filter: 'blur(0px)', duration: 0.46, ease: 'back.out(1.2)' },
+          0.34
         )
         .to(mascotWrap, { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out' }, 0.54)
         .to(proxy, { crumple: 0, duration: 0.52, ease: 'power2.out' }, 0.56)
@@ -202,10 +194,10 @@ export default function Home() {
         const prevCurtain = curtains[i - 1];
         const nextCurtain = curtains[i];
 
-        const prevChars = prevC.querySelectorAll('.gulaal__ch');
+        const prevImg = prevC.querySelector('.gulaal__img');
         const prevNote = prevC.querySelector('.seq__note');
         const prevTagline = prevC.querySelector('.seq__tagline');
-        const currChars = currC.querySelectorAll('.gulaal__ch');
+        const currImg = currC.querySelector('.gulaal__img');
         const currNote = currC.querySelector('.seq__note');
         const currTagline = currC.querySelector('.seq__tagline');
 
@@ -215,8 +207,8 @@ export default function Home() {
           .to(mascotShadow, { opacity: 0.25, scaleX: 0.45, duration: 0.28, ease: 'power2.in' }, '<')
           .to(proxy, { crumple: 0.96, duration: 0.36, ease: 'power2.in' }, '<')
           .to(
-            prevChars,
-            { opacity: 0, scale: 0.82, filter: 'blur(6px)', duration: 0.32, stagger: 0.012, ease: 'power2.in' },
+            prevImg,
+            { opacity: 0, scale: 0.84, y: -14, filter: 'blur(6px)', duration: 0.32, ease: 'power2.in' },
             '<'
           )
           .to(prevCurtain, { y: '58vh', opacity: 0, duration: 0.34, ease: 'power2.inOut' }, '<')
@@ -235,11 +227,11 @@ export default function Home() {
             '<'
           )
           .to(
-            currChars,
-            { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.4, stagger: 0.022, ease: 'power2.out' },
+            currImg,
+            { opacity: 1, scale: 1, y: 0, filter: 'blur(0px)', duration: 0.42, ease: 'back.out(1.2)' },
             '<0.08'
           )
-          .to(currTagline, { opacity: 0.9, y: 0, duration: 0.3, ease: 'power2.out' }, '<0.12')
+          .to(currTagline, { opacity: 0.92, y: 0, duration: 0.3, ease: 'power2.out' }, '<0.12')
           .to(proxy, { crumple: 0, duration: 0.48, ease: 'power2.out' }, '<0.04')
           .to(mascotShadow, { opacity: 1, scaleX: 1, duration: 0.3, ease: 'power2.out' }, '<0.14')
           .to({}, { duration: 0.45 });
@@ -294,7 +286,7 @@ export default function Home() {
               style={{ zIndex: 16 + i }}
             >
               <span className="seq__note">{b.note}</span>
-              <RightWord lines={b.lines} word={b.word} tagline={b.tagline} />
+              <RightTitle titleImg={b.titleImg} word={b.word} tagline={b.tagline} />
             </article>
           ))}
 
@@ -308,7 +300,7 @@ export default function Home() {
               alt={BEATS[activeIdx].word}
               width={380}
               height={450}
-              sceneHeight={480}
+              sceneHeight="100%"
               imageFit="contain"
               foldCount={6}
               foldSharpness={0.65}
